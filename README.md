@@ -14,13 +14,13 @@ Script:
 
 FILE="/var/lib/jenkins/jenkins.model.JenkinsLocationConfiguration.xml"
 
-# get current public ip
+#get current public ip
 CURRENT_IP=$(curl -s https://checkip.amazonaws.com)
 
-# get old ip from config
+#get old ip from config
 OLD_IP=$(grep -oP '(?<=http://)[^:]*' $FILE)
 
-# update if ip changed
+#update if ip changed
 if [ "$CURRENT_IP" != "$OLD_IP" ]; then
     sed -i "s|http://$OLD_IP:8080/|http://$CURRENT_IP:8080/|g" $FILE
     systemctl restart jenkins
